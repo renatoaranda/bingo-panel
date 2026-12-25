@@ -19,12 +19,17 @@
 <body>
 
   <h1>Reproduzir a Letra A</h1>
-  <button onclick="falarLetra()">Falar "A"</button>
+  <button onclick="falarLetra("A")">Falar "A"</button>
+  <button onclick="falarLetra("B")">Falar "B"</button>
+  <button onclick="falarLetra("C")">Falar "C"</button>
+  <button onclick="falarLetra("1")">Falar "1"</button>
+  <button onclick="falarLetra("13")">Falar "13"</button>
+  <button onclick="falarLetra("A 13")">Falar "A 13"</button>
 
   <script>
-    function falarLetra() {
+    function falarLetra(letra) {
       const sintese = window.speechSynthesis;
-      const utterance = new SpeechSynthesisUtterance("A 32");
+      const utterance = new SpeechSynthesisUtterance(letra);
       utterance.lang = 'pt-BR'; // ou 'en-US' se quiser sotaque em inglês
       sintese.speak(utterance);
     }
