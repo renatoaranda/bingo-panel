@@ -2,51 +2,93 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Reproduzir Letra A</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escolher voz em português</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
       text-align: center;
-      padding-top: 50px;
+      padding: 40px 20px;
     }
-    button {
-      padding: 15px 30px;
-      font-size: 20px;
-      cursor: pointer;
+
+    select, button {
+      padding: 12px 16px;
+      font-size: 18px;
+      margin: 6px;
+    }
+
+    #aviso {
+      color: #555;
     }
   </style>
 </head>
 <body>
+  <h1>Escolher uma voz em português</h1>
 
-  <h1>Reproduzir a Letra A</h1>
-  <button onclick="falarLetra('A')">Falar "A"</button>
-  <button onclick="falarLetra('B')">Falar "B"</button>
-  <button onclick="falarLetra('C')">Falar "C"</button>
-  <button onclick="falarLetra('1')">Falar "1"</button>
-  <button onclick="falarLetra('13')">Falar "13"</button>
-  <button onclick="falarLetra('A 13')">Falar "A 13"</button>
+  <label for="seletorVoz">Voz:</label>
+  <select id="seletorVoz">
+    <option value="">Carregando vozes...</option>
+  </select>
+
+  <p id="aviso"></p>
+
+  <button onclick="falar('A')">Falar “A”</button>
+  <button onclick="falar('B')">Falar “B”</button>
+  <button onclick="falar('C')">Falar “C”</button>
+  <button onclick="falar('1')">Falar “1”</button>
+  <button onclick="falar('13')">Falar “13”</button>
+  <button onclick="falar('A 13')">Falar “A 13”</button>
 
   <script>
-function falarLetra(letra) {
-  const sintese = window.speechSynthesis;
-  const falar = () => {
-    const vozes = sintese.getVoices();
-    const vozPt = vozes.find(voz => voz.lang.toLowerCase().startsWith("pt-br"));
+    const sintese = window.speechSynthesis;
+    const seletor = document.getElementById("seletorVoz");
+    const aviso = document.getElementById("aviso");
 
-    const utterance = new SpeechSynthesisUtterance(letra);
-    utterance.lang = "pt-BR";
-    if (vozPt) utterance.voice = vozPt;
+    function carregarVozes() {
+      const vozesPtBr = sintese.getVoices().filter(voz =>
+        voz.lang.toLowerCase() === "pt-br"
+      );
 
-    sintese.speak(utterance);
-  };
+      seletor.innerHTML = "";
 
-  if (sintese.getVoices().length) {
-    falar();
-  } else {
-    sintese.addEventListener("voiceschanged", falar, { once: true });
-  }
-}
-</script>
+      if (vozesPtBr.length === 0) {
+        seletor.add(new Option("Nenhuma voz pt-BR encontrada", ""));
+        aviso.textContent =
+          "Confira se há vozes em português do Brasil instaladas no sistema.";
+        return;
+      }
 
+      aviso.textContent = "";
+
+      vozesPtBr.forEach(voz => {
+        // O nome identifica a voz; a língua fica visível para facilitar a escolha.
+        seletor.add(new Option(`${voz.name} — ${voz.lang}`, voz.name));
+      });
+
+      seletor.selectedIndex = 0;
+    }
+
+    function falar(texto) {
+      const vozEscolhida = sintese.getVoices().find(
+        voz => voz.name === seletor.value
+      );
+
+      if (!vozEscolhida) {
+        aviso.textContent = "Escolha uma voz disponível antes de reproduzir.";
+        return;
+      }
+
+      sintese.cancel();
+
+      const fala = new SpeechSynthesisUtterance(texto);
+      fala.voice = vozEscolhida;
+      fala.lang = vozEscolhida.lang;
+      sintese.speak(fala);
+    }
+
+    carregarVozes();
+    sintese.addEventListener("voiceschanged", carregarVozes);
+  </script>
 </body>
 </html>
