@@ -31,14 +31,14 @@
     <option value="">Carregando vozes...</option>
   </select>
 
-  <p id="aviso">1</p>
+  <p id="aviso">3</p>
 
   <button onclick="falar('A')">Falar “A”</button>
   <button onclick="falar('B')">Falar “B”</button>
   <button onclick="falar('C')">Falar “C”</button>
   <button onclick="falar('1')">Falar “1”</button>
   <button onclick="falar('13')">Falar “13”</button>
-  <button onclick="falar('B') setTimeout(() => {falar('13');}, 1000);">Falar “B     13”</button>
+  <button onclick="falar('B');setTimeout(() => {falar('4');}, 1000);">Falar “B 4”</button>
 
   <script>
     const sintese = window.speechSynthesis;
