@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Reproduzir Letra A</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Reproduzir a Letra A</h1>
+  <button onclick="falarLetra()">Falar "A"</button>
+
+  <script>
+    function falarLetra() {
+      const sintese = window.speechSynthesis;
+      const utterance = new SpeechSynthesisUtterance("A");
+      utterance.lang = 'pt-BR'; // ou 'en-US' se quiser sotaque em inglês
+      sintese.speak(utterance);
+    }
+  </script>
+
+</body>
+</html>
