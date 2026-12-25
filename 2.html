@@ -27,13 +27,26 @@
   <button onclick="falarLetra('A 13')">Falar "A 13"</button>
 
   <script>
-    function falarLetra(letra) {
-      const sintese = window.speechSynthesis;
-      const utterance = new SpeechSynthesisUtterance(letra);
-      utterance.lang = 'pt-BR'; // ou 'en-US' se quiser sotaque em inglês
-      sintese.speak(utterance);
-    }
-  </script>
+function falarLetra(letra) {
+  const sintese = window.speechSynthesis;
+  const falar = () => {
+    const vozes = sintese.getVoices();
+    const vozPt = vozes.find(voz => voz.lang.toLowerCase().startsWith("pt-br"));
+
+    const utterance = new SpeechSynthesisUtterance(letra);
+    utterance.lang = "pt-BR";
+    if (vozPt) utterance.voice = vozPt;
+
+    sintese.speak(utterance);
+  };
+
+  if (sintese.getVoices().length) {
+    falar();
+  } else {
+    sintese.addEventListener("voiceschanged", falar, { once: true });
+  }
+}
+</script>
 
 </body>
 </html>
