@@ -11,13 +11,16 @@
 <body>
   <table id="myTable" border=1 style="font-size: 55px">
     <thead>
-      <th colspan="16"><span style="float:left; font-size: 18px;">
-          Últimos números:
+      <th colspan="16">
+        <div style="float:left; font-size: 18px;">
+         <span style="font-size: small;"><input type="checkbox" id="autoSpeak" checked>📢</span>
+        Últimos números:
           <span id="lastNumber" style="text-align: left; font-size: 50px;"> </span>
+        </div>
+        <span style="float:right;font-size: 50px; color: lightgray;">
+          <span id="linha" onclick="color('linha')">linha</span> 
+          <span id="cartela" onclick="color('cartela')">cartela cheia</span>
         </span>
-        <span style="float:right;font-size: 50px; color: lightgray;"><span id="linha"
-            onclick="color('linha')">linha</span> <span id="cartela" onclick="color('cartela')">cartela
-            cheia</span></span>
       </th>
       <tr>
         <td style="color:#000">B</td>
@@ -115,7 +118,6 @@
     </tbody>
   </table>
   <script src="script.js"></script>
-
 </body>
 
 </html>
